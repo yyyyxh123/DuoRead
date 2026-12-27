@@ -1,13 +1,17 @@
-# 对读 DuoRead 0.2.0
+# DuoRead · 对读
 
-在 Zotero 阅读器里对照英文 PDF 和简体中文译文。左栏保留原有的 PDF、页面缩放和批注工具，右栏显示按页重排的译文。新版本加入带原文页码的论文速读与问答、双语摘录与术语库、文献标题和摘要翻译。你在工具栏或菜单里主动触发处理，插件只调用 Mac 上的模型。
+在 Zotero 里并排阅读英文 PDF 和中文译文，点击速读或问答中的页码回到原文。翻译、检索和问答均在 Mac 上进行，插件不把论文内容上传到外部服务。
 
-[下载 DuoRead-0.2.0.xpi](https://github.com/yyyyxh123/DuoRead-0.2.0/releases/download/v0.2.0/DuoRead-0.2.0.xpi) · [版本说明、源码包和 SHA-256 校验文件](https://github.com/yyyyxh123/DuoRead-0.2.0/releases/tag/v0.2.0)
+**[下载最新稳定版](https://github.com/yyyyxh123/DuoRead/releases/latest)** · [所有历史安装包](https://github.com/yyyyxh123/DuoRead/releases) · [更新记录](CHANGELOG.md) · [提交需求](https://github.com/yyyyxh123/DuoRead/issues/new)
+
+每个稳定版本都有独立的 Git 标签和 Release。安装时下载对应的 `.xpi`，源码、校验文件和旧版本可在同一仓库中找到。
 
 ![论文速读](docs/overview.png)
 
 <details>
-<summary>查看论文问答和批量翻译截图</summary>
+<summary>查看双栏阅读、论文问答和批量翻译截图</summary>
+
+![双栏阅读](docs/reading.png)
 
 ![带原文页码的问答](docs/qa.png)
 
@@ -19,11 +23,11 @@
 
 适用于 Zotero 10.0.x、Apple 芯片 Mac、macOS 26 或更高版本。已在 macOS 27.3.1 和 Zotero 10.0.11 上用独立测试库验证。安装包包含本机组件，不需要 Node、Python、API 密钥或本地服务器。
 
-1. 在 Zotero 中打开「工具 → 插件」，把 `DuoRead-0.2.0.xpi` 拖到插件窗口，按提示安装。不要解压 XPI。0.2.0 与 0.1.0 共用一个插件标识，更新时保留原来的翻译缓存和偏好。参阅 [Zotero 安装说明](https://www.zotero.org/support/plugins)。
+1. 在 Zotero 中打开「工具 → 插件」，把下载的 `DuoRead-版本号.xpi` 拖到插件窗口，按提示安装。不要解压 XPI。各版本共用同一个插件标识，安装新版本会替换旧版本。参阅 [Zotero 安装说明](https://www.zotero.org/support/plugins)。
 2. 用 Zotero 内置阅读器打开有文字层的英文 PDF。点右上方的「双语」，或从「工具 → 对读 · PDF 双语阅读」打开。如果 PDF 在安装前已打开，重新打开该标签页即可刷新工具栏。
 3. 阅读器使用「连续纵向滚动」且不并排显示 PDF 页面时，左右两栏可按页内位置同步滚动。其他视图主要按页联动。窄屏下可收起 Zotero 自带的左右侧栏。
 
-## 先试试三个新功能
+## 论文阅读和文献管理
 
 ### 论文速读与问答
 
@@ -75,6 +79,12 @@
 ## 适用边界
 
 译文按物理页和段落排列。左右栏按页和页内进度联动，不保证逐行等高。多栏论文、跨页段落、脚注、连字符、公式和复杂表格可能影响分段或翻译顺序。图中标签、纯扫描页和没有文字层的页面需要先做 OCR。请对照左栏复核数字、否定词、公式、引用和术语。
+
+## 版本维护
+
+后续功能按需求在 `main` 上迭代。每次正式发布都递增版本号，保留旧版的标签、安装包、源码和校验文件。仓库中的更新不会自动替换已安装的插件。
+
+[发布流程](docs/RELEASING.md) · [历史版本与下载](CHANGELOG.md)
 
 ## 从源码构建
 
