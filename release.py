@@ -42,8 +42,9 @@ def sha256(path):
 def preflight(version, commit):
     check_new_version(version, output('git', 'tag', '--list').splitlines())
     info = json.loads(output('gh', 'api', 'repos/' + REPO))
-    require(info['id'] == 1513515313 and info['private'] and not info['archived'],
-            '请核对目标私有仓库。')
+    require(info['id'] == 1513515313 and info['full_name'] == REPO
+            and info['visibility'] == 'public' and not info['archived'],
+            '请核对 DuoRead 发布仓库的身份、公开状态和归档状态。')
     head = output('gh', 'api', f'repos/{REPO}/commits/main', '--jq', '.sha')
     require(head == commit, '请先将准备发布的提交合入远端 main。')
     tags = output('gh', 'api', f'repos/{REPO}/tags', '--paginate', '--jq', '.[].name')
