@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "DuoRead · 对读",
+  "version": "0.1.0",
+  "description": "在 PDF 旁边阅读整篇中文译文。双向同步滚动，使用 Mac 本机模型翻译。",
+  "author": "DuoRead",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "applications": {
+    "zotero": {
+      "id": "duoread@local.reader",
+      "update_url": "https://127.0.0.1:1/duoread.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}
